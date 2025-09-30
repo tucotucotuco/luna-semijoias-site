@@ -1,3 +1,16 @@
+/* Imagem central transparente na hero */
+.hero-logo-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 60vw;
+    opacity: 10%;
+    z-index: 2;
+    pointer-events: none;
+    user-select: none;
+}
 * {
     margin: 0;
     padding: 0;
@@ -13,10 +26,10 @@ body {
 /* Hero Section */
 .hero {
     height: 100vh;
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/main_background.jpg');
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/images/08218E45-4CD5-4358-B668-94F910379A2D_L0_001-24_09_2025, 08_25_44.jpg');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
+    /* background-attachment: fixed; */ /* Removido para permitir sobreposição */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -47,7 +60,7 @@ body {
     font-size: 14px;
     font-weight: 400;
     letter-spacing: 3px;
-    color: #d4af37;
+    color: rgb(196, 186, 166);;
     margin-bottom: 20px;
     text-transform: uppercase;
 }
@@ -56,19 +69,21 @@ body {
     font-family: 'Playfair Display', serif;
     font-size: 4.5rem;
     font-weight: 400;
-    color: #d4af37;
+    color: rgb(196, 186, 166);;
     margin-bottom: 50px;
     line-height: 1.1;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-.hero-button {
+/* Copie e cole este bloco para substituir o anterior */
+.hero-button, .hero-button:link, .hero-button:visited, .hero-button:hover, .hero-button:active {
+    text-decoration: none;
     background: transparent;
-    border: 2px solid #d4af37;
-    color: #d4af37;
-    padding: 15px 40px;
+    border: 2px solid rgb(196, 186, 166);
+    color: rgb(196, 186, 166);
+    padding: 20px 40px; 
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
+    font-size: 16px; 
     font-weight: 500;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -78,7 +93,7 @@ body {
 }
 
 .hero-button:hover {
-    background: #d4af37;
+    background: rgb(196, 186, 166);;
     color: #000;
     transform: translateY(-2px);
     box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
@@ -86,9 +101,8 @@ body {
 
 /* About Section */
 .about {
-    background: #1a1a1a;
+    background: rgb(27, 32, 30);
     color: #fff;
-    padding: 100px 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -96,23 +110,17 @@ body {
 }
 
 .about-content {
-    max-width: 1200px;
+    min-height: 100vh;
     margin: 0 auto;
-    padding: 0 50px;
+    padding: 0 15%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
+    grid-template-columns: 1.5fr 1fr;
     align-items: center;
-    margin-bottom: 80px;
-}
-
-.about-text {
-    padding-right: 40px;
 }
 
 .about-title {
     font-family: 'Playfair Display', serif;
-    font-size: 2.8rem;
+    font-size: 4.8rem;
     font-weight: 400;
     line-height: 1.2;
     margin-bottom: 30px;
@@ -120,16 +128,17 @@ body {
 }
 
 .about-title em {
-    color: #d4af37;
+    color: rgb(196, 186, 166);;
     font-style: italic;
 }
 
 .about-description {
     font-family: 'Inter', sans-serif;
-    font-size: 16px;
+    font-size: 26px;
     font-weight: 300;
     line-height: 1.8;
     color: #ccc;
+    padding-left: 10%;
 }
 
 .about-description strong {
@@ -142,11 +151,12 @@ body {
     gap: 20px;
     align-items: flex-start;
     position: relative;
+    align-self: normal;
 }
 
 .about-image-main {
-    width: 300px;
-    height: 400px;
+    width: 100%;
+    height: 100%;
     position: relative;
     z-index: 2;
 }
@@ -155,7 +165,6 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 8px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
 
@@ -176,14 +185,37 @@ body {
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
 }
 
+.about-content-2 {
+    height: 100vh;
+    margin: 0 auto;
+    padding: 0 15%;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.about-images-2 {
+    display: flex; 
+    flex-direction: column; 
+    height: 100%; 
+    max-height: 100vh; 
+}
+
+.about-images-2 img {
+    flex: 1; 
+    width: 100%; 
+    object-fit: cover; 
+    min-height: 0; 
+}
+
 /* CTA Buttons */
 .cta-buttons {
-    max-width: 800px;
+    max-width: 80%;
     margin: 0 auto;
     padding: 0 50px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    gap: 25px;
 }
 
 .cta-button {
@@ -203,13 +235,29 @@ body {
 }
 
 .cta-button:hover {
-    border-color: #d4af37;
-    color: #d4af37;
+    border-color: rgb(196, 186, 166);
+    color: rgb(196, 186, 166);
     background: rgba(212, 175, 55, 0.1);
     transform: translateY(-2px);
 }
 
 /* Responsive Design */
+@media (max-width: 992px) {
+    /* Ajustes para tablets e telas menores que o desktop */
+    .about-content, .about-content-2 {
+        padding: 0 5%; /* Reduz o padding lateral */
+    }
+
+    .about-title {
+        font-size: 3.5rem;
+    }
+
+    .about-description {
+        font-size: 22px;
+    }
+}
+
+
 @media (max-width: 768px) {
     .hero-title {
         font-size: 3rem;
@@ -220,28 +268,51 @@ body {
         letter-spacing: 2px;
     }
     
+    /* Regra para a primeira seção "About" */
     .about-content {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* Muda para uma única coluna */
         gap: 50px;
-        padding: 0 30px;
+        padding: 80px 30px; /* Adiciona padding vertical e ajusta o horizontal */
+        min-height: auto; /* Permite que a altura seja definida pelo conteúdo */
+    }
+
+    /* Regra para a segunda seção "About" com os botões */
+    .about-content-2 {
+        grid-template-columns: 1fr; /* MUDA PARA UMA ÚNICA COLUNA */
+        gap: 50px;
+        padding: 80px 30px; /* Adiciona padding para não colar nas bordas */
+        height: auto; /* Remove a altura fixa para se ajustar ao conteúdo */
+        min-height: 100vh; /* Garante que ocupe pelo menos a altura da tela */
     }
     
+    /* Esconde as imagens na segunda seção em telas de celular para focar nos botões */
+    .about-images-2 {
+        max-height: 60vh;
+    }
+
     .about-text {
-        padding-right: 0;
+        padding: 0;
         text-align: center;
     }
     
     .about-title {
-        font-size: 2.2rem;
+        font-size: 2.8rem;
     }
-    
-    .about-images {
-        justify-content: center;
+
+    .about-description {
+        font-size: 18px;
+        padding-left: 0; /* Remove o padding da descrição */
     }
-    
+
+    /* Centraliza o logo de fundo nos botões */
+    .cta-buttons .hero-logo-bg {
+        transform: translate(-50%, -50%); /* Centraliza corretamente */
+        width: 150%; /* Ajusta o tamanho para mobile */
+    }
+
     .cta-buttons {
-        grid-template-columns: 1fr;
-        padding: 0 30px;
+        padding: 0;
+        max-width: 100%; /* Permite que o container ocupe a largura total */
     }
 }
 
@@ -251,47 +322,25 @@ body {
     }
     
     .hero-button {
-        padding: 12px 30px;
-        font-size: 12px;
-    }
-    
-    .about {
-        padding: 60px 0;
-    }
-    
-    .about-content {
-        padding: 0 20px;
-        margin-bottom: 50px;
-    }
-    
-    .about-title {
-        font-size: 1.8rem;
-    }
-    
-    .about-description {
+        padding: 15px 30px; /* Aumenta um pouco o padding para toque */
         font-size: 14px;
     }
     
+    .about-content, .about-content-2 {
+        padding: 60px 20px;
+    }
+    
+    .about-title {
+        font-size: 2.2rem;
+    }
+    
+    .about-description {
+        font-size: 16px;
+    }
+
     .about-images {
-        flex-direction: column;
-        gap: 15px;
-    }
-    
-    .about-image-small {
-        margin-top: 0;
-    }
-    
-    .about-image-main img,
-    .about-image-small img {
-        height: 250px;
-    }
-    
-    .cta-buttons {
-        padding: 0 20px;
-    }
-    
-    .cta-button {
-        padding: 20px 25px;
-        font-size: 11px;
+        /* Garante que a imagem não fique muito grande */
+        max-height: 50vh;
     }
 }
+
