@@ -26,7 +26,7 @@ body {
 /* Hero Section */
 .hero {
     height: 100vh;
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/images/08218E45-4CD5-4358-B668-94F910379A2D_L0_001-24_09_2025, 08_25_44.jpg');
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/08218E45-4CD5-4358-B668-94F910379A2D_L0_001-24_09_2025, 08_25_44.jpg');
     background-size: cover;
     background-position: center;
     /* background-attachment: fixed; */ /* Removido para permitir sobreposição */
